@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: parrainage-frontend
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false # e.g. https://parrainage-backend.onrender.com/api, once the backend is deployed
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
